@@ -1,0 +1,176 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --text-color: white;
+  --bg-url: url(./assets/bg-mobile.jpg);
+  --stroke-color: rgba(255, 255, 255, 0.5);
+  --surface-color: rgba(255, 255, 255, 0.05);
+  --surface-color-hover: rgba(0, 0, 0, 0.02);
+  --highlight-color: rgba(255, 255, 255, 0.2);
+  --switch-bg-url: url(./assets/moon-stars.svg);
+}
+
+.light {
+  --text-color: black;
+  --bg-url: url(./assets/Backgroundmobile.png);
+  --stroke-color: rgba(0, 0, 0, 0.5);
+  --surface-color: rgba(0, 0, 0, 0.05);
+  --surface-color-hover: rgba(0, 0, 0, 0.02);
+  --highlight-color: rgba(0, 0, 0, 0.1);
+  --switch-bg-url: url(./assets/sun.svg);
+}
+
+body {
+  background: var(--bg-url);
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: cover;
+  transition: background 0.6s, color 0.6s;
+}
+body * {
+  font-family: "inter", sans-serif;
+  color: var(--text-color);
+}
+#container {
+  width: 360px;
+  margin-right: auto;
+  margin-left: auto;
+  /* ou margin: auto; isso ou o de cima mantem o container alinhado no meio*/
+  margin-top: 56px;
+  padding: 0 24px;
+}
+
+#profile {
+  text-align: center;
+  padding: 24px;
+}
+
+#profile img {
+  width: 112px;
+  #profile img {
+    /* Quando o src mudar, ele faz um pequeno fade in */
+    animation: fadeIn 0.5s;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0.2;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+#profile p {
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--text-color);
+  margin-top: 8px;
+}
+/*switch*/
+#switch {
+  position: relative;
+  width: 64px;
+  margin: 4px auto;
+}
+
+#switch button {
+  width: 32px;
+  height: 32px;
+  background: white var(--switch-bg-url) no-repeat center;
+  border: 0;
+  border-radius: 50%;
+  transition: left 0.3s ease-in-out, background 0.3s;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  /*z-index-propriedade CSS que controla a ordem de empilhamento vertical (profundidade) de elementos sobrepostos na página*/
+  z-index: 1;
+  transform: translateY(-50%);
+}
+
+.light #switch button {
+  right: 0;
+  left: initial;
+}
+
+#switch span {
+  display: block;
+  width: 64px;
+  height: 24px;
+  background: var(--surface-color);
+  border: 1px solid var(--stroke-color);
+  backdrop-filter: blur(4px);
+  /*para funcionar em outros navegadores*/
+  -webkit-backdrop-filter: blur(4px);
+  border-radius: 9999px;
+}
+
+/* links*/
+ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  padding: 24px 0;
+}
+
+ul li a {
+  color: var(--text-color);
+  border: 2px solid purple;
+  display: flex;
+  /*alinhar itens no meio como largura*/
+  justify-content: center;
+  /*alinhar itens no meio*/
+  align-items: center;
+  padding: 16px 24px;
+  /*cor de fundo do container- rgba-red-green-blue-alpha/transparencia*/
+  background: var(--surface-color);
+  /*borda do conteiner*/
+
+  border-radius: 8px;
+  /*blur para embaçar*/
+  backdrop-filter: blur(4px);
+  text-decoration: none;
+  font-weight: 500;
+  /*efeito de transição- no caso eu usei background/cor de fundo com um tempo de 5 segundos*/
+  transition: background 0.5s;
+}
+/*pseudo-selector: efeito ao passar o mouse por cima*/
+ul li a:hover {
+  background: var(--surface-color-hover);
+  border: 1.5px solid var(--text-color);
+}
+
+/*social links*/
+#social-links {
+  display: flex;
+  padding: 24px 0;
+  font-size: 24px;
+  justify-content: center;
+}
+
+#social-links a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  transition: background 0.2s;
+  border-radius: 50%;
+}
+#social-links a:hover {
+  background: var(--highlight-color);
+  color: var(--text-color);
+}
+
+footer {
+  padding: 24px 0;
+  text-align: center;
+  color: var(--text-color);
+  font-size: 14px;
+}
